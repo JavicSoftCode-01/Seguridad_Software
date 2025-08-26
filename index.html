@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Sistema de autenticación seguro con encriptación AES"/>
+  <meta name="author" content="JSC Developer"/>
+  <title>Sistema de Autenticación - JSC</title>
+
+  <!-- SweetAlert2 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="index.js" as="script" crossorigin="anonymous">
+</head>
+<body>
+  <div class="container" id="appContainer">
+    <!-- Header principal -->
+    <header class="header" role="banner">
+      <div class="brand">
+        <div class="logo" aria-label="Logo de la aplicación">AU</div>
+        <div>
+          <h1>Sistema de Autenticación JSC</h1>
+          <p class="lead">Desarrollado con estándares de seguridad</p>
+        </div>
+      </div>
+      <nav class="user-action" id="topRightActions" role="navigation" aria-label="Acciones de usuario">
+        <!-- Dinámico: botones de login/registro o usuario + logout -->
+      </nav>
+    </header>
+
+    <main class="grid" role="main">
+      <!-- Tarjeta de autenticación -->
+      <section class="card" id="authCard" aria-labelledby="authTitle">
+        <h2 id="authTitle" class="sr-only">Autenticación de Usuario</h2>
+        
+        <!-- Tabs de navegación -->
+        <div class="tabs" role="tablist" aria-label="Pestañas de autenticación">
+          <button class="tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginPane">
+            Iniciar Sesión
+          </button>
+          <button class="tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerPane">
+            Registrarse
+          </button>
+        </div>
+
+        <!-- Panel de inicio de sesión -->
+        <div id="loginPane" role="tabpanel" aria-labelledby="tabLogin" tabindex="0">
+          <form id="loginForm" novalidate aria-label="Formulario de inicio de sesión">
+            <div class="form-group">
+              <label for="loginUsername" id="loginUsernameLabel">Usuario</label>
+              <input
+                id="loginUsername"
+                type="text"
+                name="username"
+                placeholder="Tu nombre de usuario"
+                autocomplete="username"
+                aria-labelledby="loginUsernameLabel"
+                aria-required="true"
+                required
+              />
+            </div>
+            
+            <div class="form-group">
+              <label for="loginPassword" id="loginPasswordLabel">Contraseña</label>
+              <input
+                id="loginPassword"
+                type="password"
+                name="password"
+                placeholder="Tu contraseña"
+                autocomplete="current-password"
+                aria-labelledby="loginPasswordLabel"
+                aria-required="true"
+                required
+              />
+            </div>
+            
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span class="btn-text">Iniciar Sesión</span>
+              </button>
+              <button type="button" id="toRegister" class="btn btn-secondary">
+                Ir a Registrarse
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Panel de registro -->
+        <div id="registerPane" role="tabpanel" aria-labelledby="tabRegister" tabindex="0" style="display: none">
+          <form id="registerForm" novalidate aria-label="Formulario de registro">
+            <div class="form-group">
+              <label for="regUsername" id="regUsernameLabel">Usuario</label>
+              <input
+                id="regUsername"
+                type="text"
+                name="username"
+                placeholder="3-15 caracteres"
+                autocomplete="username"
+                aria-labelledby="regUsernameLabel"
+                aria-describedby="regUsernameFeedback"
+                aria-required="true"
+                required
+              />
+              <div id="regUsernameFeedback" class="help" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" id="regEmailLabel">Correo Electrónico</label>
+              <input
+                id="regEmail"
+                type="email"
+                name="email"
+                placeholder="tu@ejemplo.com"
+                autocomplete="email"
+                aria-labelledby="regEmailLabel"
+                aria-describedby="regEmailFeedback"
+                aria-required="true"
+                required
+              />
+              <div id="regEmailFeedback" class="help" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword" id="regPasswordLabel">Contraseña</label>
+              <input
+                id="regPassword"
+                type="password"
+                name="password"
+                placeholder="Mín. 8 caracteres, incluir números y símbolos"
+                autocomplete="new-password"
+                aria-labelledby="regPasswordLabel"
+                aria-describedby="regPasswordFeedback"
+                aria-required="true"
+                required
+              />
+              <div id="regPasswordFeedback" class="help" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword" id="regConfirmPasswordLabel">Confirmar Contraseña</label>
+              <input
+                id="regConfirmPassword"
+                type="password"
+                name="confirmPassword"
+                placeholder="Repite tu contraseña"
+                autocomplete="new-password"
+                aria-labelledby="regConfirmPasswordLabel"
+                aria-describedby="regConfirmPasswordFeedback"
+                aria-required="true"
+                required
+              />
+              <div id="regConfirmPasswordFeedback" class="help" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span class="btn-text">Registrarse</span>
+              </button>
+              <button type="button" id="toLogin" class="btn btn-secondary">
+                Volver al Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Panel de información y control -->
+      <section class="card info-panel">
+        <div id="welcome" class="welcome-section">
+          <h2 id="welcomeTitle">Bienvenido al Sistema</h2>
+          <p id="welcomeText" class="welcome-text">
+            Por favor, inicia sesión o regístrate para ver el panel de control.
+          </p>
+        </div>
+
+        <div id="dashboard" class="dashboard" aria-labelledby="dashboardTitle">
+          <header class="dashboard-header">
+            <h3 id="dashboardTitle">Usuarios Registrados</h3>
+            <button id="refreshUsers" class="btn btn-secondary btn-small" aria-label="Actualizar lista de usuarios">
+              <span class="btn-text">Recargar</span>
+            </button>
+          </header>
+
+          <div id="usersTableWrap" class="table-container">
+            <div class="table-responsive">
+              <table id="usersTable" aria-labelledby="dashboardTitle" aria-live="polite">
+                <caption class="sr-only">Lista de usuarios registrados en el sistema</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Correo Electrónico</th>
+                    <th scope="col">Fecha de Registro</th>
+                    <th scope="col">Hora de Registro</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTbody">
+                  <!-- Contenido dinámico -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="emptyHint" class="empty-state" style="display: none" aria-live="polite">
+            <p>No hay usuarios registrados aún.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <p>&copy; 2024 JSC Developer. Sistema de autenticación seguro.</p>
+    </footer>
+  </div>
+
+  <!-- Script principal -->
+  <script type="module" src="index.js"></script>
+
+  <!-- Clases de utilidad para lectores de pantalla -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</body>
+</html>
